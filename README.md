@@ -94,3 +94,53 @@ Observed variations included lighting, reflections, eyelid appearance, image qua
 The current implementation focuses on classifying static eye images into open and closed categories. It does not yet provide complete real-time eye-controlled computer interaction.
 
 The cross-validation results also show substantial variation across subjects, indicating that further improvements are needed for reliable real-world use.
+
+## Brief 2 – Model Error Analysis and Improvement
+
+### Objective
+Investigate incorrect predictions, evaluate model performance across subjects, and test techniques to improve eye classification.
+
+### Error Analysis
+- Baseline incorrect predictions: 32
+- All 32 errors belonged to subject s0014.
+- All errors involved Open Eyes being classified as Closed Eyes.
+- 30 incorrect examples were collected for detailed inspection.
+
+### Group-wise Evaluation
+
+| Subject | Test Images | Accuracy |
+|---|---:|---:|
+| s0014 | 563 | 94.32% |
+| s0015 | 61 | 100% |
+
+Subject s0015 contained only Closed Eyes examples, so its Open Eyes performance could not be evaluated.
+
+### Model Improvements
+
+| Experiment | Accuracy | Incorrect Predictions |
+|---|---:|---:|
+| Baseline Random Forest | 94.87% | 32 |
+| Class Balancing | 95.35% | 29 |
+| CLAHE Preprocessing | 97.92% | 13 |
+| CLAHE + Class Balancing | 97.28% | 17 |
+| Hyperparameter Tuning | 97.92% | 13 |
+
+CLAHE was the most effective individual improvement, reducing incorrect predictions from 32 to 13.
+
+### Five-Fold Subject-wise Cross-validation
+
+| Metric | Baseline | CLAHE |
+|---|---:|---:|
+| Mean Accuracy | 80.74% | 84.19% |
+| Mean Balanced Accuracy | 86.87% | 88.93% |
+| Mean F1 | 82.49% | 84.23% |
+
+CLAHE improved all three average metrics, although performance varied considerably across folds.
+
+### Limitations
+- The dataset contains only 16 subjects.
+- Performance varies across unseen subjects.
+- Some open-eye images are still misclassified.
+- Further testing on a larger and more diverse dataset is required.
+
+The current system classifies static eye images. It is not yet a real-time eye-controlled accessibility system.
